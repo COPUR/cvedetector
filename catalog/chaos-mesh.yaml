@@ -5,6 +5,7 @@ id: chaos-mesh
 name: "Chaos Mesh"
 images:
   - ghcr.io/chaos-mesh/chaos-mesh
+  - cr.chaos-mesh.dev/chaos-mesh/chaos-mesh
 nvd:
   cpes:
     - cpe:2.3:a:chaos-mesh:chaos_mesh
