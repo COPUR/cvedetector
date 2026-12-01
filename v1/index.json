@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-30T14:05:23.26711412Z",
+  "generatedAt": "2026-12-01T21:35:10.421180941Z",
   "products": [
     {
       "id": "airflow",
@@ -792,8 +792,8 @@
         "docker.io/bitnami/mysql"
       ],
       "shard": "products/mysql.json",
-      "sha256": "336f875564c3a9928a6f353a68cc34c508e34df12fe6cfddf25ba7e514a28b2e",
-      "vulnCount": 1723
+      "sha256": "1bcf3fce5ea8efbb4c9915aa33497e0e8db8cc39c00096bbdb8923cccf377fee",
+      "vulnCount": 1724
     },
     {
       "id": "n8n",
@@ -1039,8 +1039,8 @@
         "docker.io/bitnami/python"
       ],
       "shard": "products/python.json",
-      "sha256": "685ffb9fdee75148af961db64641f0349ae055d9b43563a9d4505e58b67b7f91",
-      "vulnCount": 141
+      "sha256": "834edb7a254ff6d01c961b36e004205678d777f7d2f05a81b2856989118edcba",
+      "vulnCount": 143
     },
     {
       "id": "rabbitmq",
@@ -1182,8 +1182,8 @@
         "docker.io/traefik/traefik"
       ],
       "shard": "products/traefik.json",
-      "sha256": "c36027391a0219f0a22e2e99c7a0f54e451b5d6da7cdd3e79e4e7c207c4a3499",
-      "vulnCount": 69
+      "sha256": "406c8289563aadd68f6bb9bfb154c0d4d5978c3c1f28c73efb669f10eba889e8",
+      "vulnCount": 70
     },
     {
       "id": "trivy",
@@ -1273,6 +1273,6 @@
   ],
   "epss": {
     "path": "epss.json",
-    "sha256": "bc5a0543d8e5cef52f7a43213e50581148084d80aa73f4d0c556f3d275d1b675"
+    "sha256": "b29089330ab726b3003338d7b2f760f37898a41b4d981d2ffd6a729ea68579d9"
   }
 }

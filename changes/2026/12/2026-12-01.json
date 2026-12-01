@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-01",
+  "added": [
+    {
+      "product": "mysql",
+      "id": "CVE-2026-101766",
+      "severity": "MEDIUM"
+    },
+    {
+      "product": "python",
+      "id": "CVE-2026-4786",
+      "severity": "HIGH"
+    },
+    {
+      "product": "python",
+      "id": "CVE-2026-6100",
+      "severity": "HIGH"
+    },
+    {
+      "product": "traefik",
+      "id": "CVE-2026-121966",
+      "severity": "HIGH"
+    }
+  ],
+  "updated": [],
+  "removed": []
+}
