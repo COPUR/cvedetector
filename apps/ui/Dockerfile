@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # Build context: apps/ui.  docker build apps/ui
-FROM --platform=$BUILDPLATFORM node:24-alpine AS build
+FROM --platform=$BUILDPLATFORM node:24.22.1-alpine AS build
 WORKDIR /src
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
