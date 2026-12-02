@@ -6,3 +6,12 @@ apps/ui/dist/
 .discover-cache.json
 /.catalog/
 /.demo/
+
+# >>> COMPILE & RUNTIME ARTIFACTS GUARDRAILS >>>
+*.class
+**/bin/main/
+**/bin/test/
+__pycache__/
+*.py[cod]
+*.pyc
+# <<< COMPILE & RUNTIME ARTIFACTS GUARDRAILS <<<
