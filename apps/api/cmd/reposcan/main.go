@@ -18,6 +18,7 @@ import (
 	"log/slog"
 	"net/http"
 	"os"
+	"os/exec"
 	"os/signal"
 	"path/filepath"
 	"regexp"
@@ -290,6 +291,31 @@ func extractImagesFromRepo(repoRoot string) ([]ImageOccurrence, error) {
 		return nil, fmt.Errorf("repo path %q is not a directory", repoRoot)
 	}
 	var out []ImageOccurrence
+	if _, gerr := os.Stat(filepath.Join(repoRoot, ".git")); gerr == nil {
+		cmd := exec.Command("git", "-C", repoRoot, "ls-files", "-z")
+		if raw, cerr := cmd.Output(); cerr == nil {
+			for _, part := range bytes.Split(raw, []byte{0}) {
+				if len(part) == 0 {
+					continue
+				}
+				rel := filepath.ToSlash(string(part))
+				name := filepath.Base(rel)
+				abs := filepath.Join(repoRoot, filepath.FromSlash(rel))
+				switch {
+				case isDockerfileName(name):
+					if b, rerr := os.ReadFile(abs); rerr == nil {
+						out = append(out, parseDockerfileImages(rel, b)...)
+					}
+				case isYAMLName(name):
+					if b, rerr := os.ReadFile(abs); rerr == nil {
+						out = append(out, parseYAMLImages(rel, b)...)
+					}
+				}
+			}
+			sortOccurrences(out)
+			return out, nil
+		}
+	}
 	err = filepath.WalkDir(repoRoot, func(path string, d fs.DirEntry, walkErr error) error {
 		if walkErr != nil {
 			return walkErr
@@ -319,13 +345,17 @@ func extractImagesFromRepo(repoRoot string) ([]ImageOccurrence, error) {
 		}
 		return nil
 	})
+	sortOccurrences(out)
+	return out, err
+}
+
+func sortOccurrences(out []ImageOccurrence) {
 	sort.Slice(out, func(i, j int) bool {
 		if out[i].File != out[j].File {
 			return out[i].File < out[j].File
 		}
 		return out[i].Line < out[j].Line
 	})
-	return out, err
 }
 
 func parseDockerfileImages(relPath string, data []byte) []ImageOccurrence {
